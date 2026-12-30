@@ -1,0 +1,14 @@
+# .NET build output
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+
+# Local environment and secret files
+.env
+.env.*
+!.env.example
+
+# macOS metadata
+.DS_Store
