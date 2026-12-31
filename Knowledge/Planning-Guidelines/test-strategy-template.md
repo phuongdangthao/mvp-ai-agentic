@@ -60,7 +60,7 @@ Required targets or exceptions: [Use approved thresholds only; otherwise state â
 | Review item | Decision / reference |
 |---|---|
 | Project QC | [Name] |
-| Decision | [Approved / Approved with conditions / Rejected / Pending] |
+| Decision | [Approved / Rejected / Pending] |
 | Conditions or notes | [Brief notes or link] |
 | Date / approval record | [Date and link] |
 

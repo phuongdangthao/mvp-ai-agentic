@@ -84,9 +84,9 @@ Link every test case to its relevant test basis. For a test case based on a User
 
 A useful traceability chain is:
 
-`User Story (Acceptance Criteria + relevant resolved Open Questions answers, when a linked task exists) / Requirement / Risk → Test Scenario → Test Case → Test Execution Result`
+`User Story (Acceptance Criteria + relevant resolved Open Questions answers, when a linked task exists) / Requirement / Risk → Test Case → Test Execution Result`
 
-A test case may cover multiple related criteria when the objective and expected results remain coherent. Split it when combining criteria makes execution, failure diagnosis, or traceability unclear.
+Test scenarios describe the behavior or condition a Test Case covers; they are not a separate required artifact or identifier in this workflow. Capture the scenario through the Test Case objective, title, preconditions, data, steps, and expected results. A Test Case may cover multiple related criteria when its objective and expected results remain coherent. Split it when combining criteria makes execution, failure diagnosis, or traceability unclear.
 
 ## 9. Automation and Execution Records
 
@@ -139,11 +139,11 @@ When AI assists with test case design:
 
 1. Read the approved User Story and use its Acceptance Criteria to design the test cases.
 2. Retrieve the linked Open Questions Task when present and use relevant resolved answers; do not infer product behavior from unanswered or partially resolved questions.
-3. Apply the project’s test design guidance and these standards.
+3. Invoke the Phase 02 `design-test-cases` skill and apply the project’s test design guidance and these standards.
 4. Check coverage, unclear requirements, assumptions, and potential duplicates.
-5. Use a distinct draft reference for each case before Azure DevOps assigns its ID. Invoke the Phase 02 `review-test-cases-and-traceability` skill against the Gate 02 checklist. Follow the workflow's two autonomous correction cycles and QC escalation rules; routine human approval is not required when the checklist passes.
+5. Use a distinct draft reference for each case before Azure DevOps assigns its ID. Invoke the Phase 02 `review-test-cases-and-traceability` skill against the Gate 02 criteria and applicable case-level review items in `test-case-review-checklist.md`; record results for the exact case versions. Follow the workflow's two autonomous correction cycles and QC escalation rules; routine human approval is not required when the checklist passes.
 6. After the checklist passes and any escalation is resolved, create or update Azure DevOps Test Case work items.
-7. Verify the saved work items, relationships, and steps, and record each system-assigned Test Case ID-to-Scenario ID mapping before handoff.
+7. Verify the saved work items, relationships, and steps, and record each system-assigned Test Case ID-to-draft-reference mapping before handoff.
 
 AI-generated cases must not silently resolve unclear requirements or invent product behavior. Record questions and assumptions through the project’s approved process.
 

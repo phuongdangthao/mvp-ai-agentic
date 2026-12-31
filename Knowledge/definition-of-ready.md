@@ -36,7 +36,7 @@ Before analysis starts, verify all applicable entry criteria in this table:
 | Change control | Proposed changes to approved requirements or scope have been recorded and approved through the project requirements process before the changed scope is used. |
 | Source traceability | The readiness record identifies each source or reference and revision used to make the decision. |
 
-An unresolved question or missing input blocks only the criteria, scenarios, or deliverables that depend on it. Unaffected analysis may continue only after the outcome identifies the blocked work. Do not infer missing product behavior or change the baseline.
+An unresolved question or missing input blocks only the criteria or Test Cases that depend on it. Unaffected analysis may continue only after the outcome identifies the blocked work. Do not infer missing product behavior or change the baseline.
 
 ## 4. Readiness outcomes
 
@@ -45,10 +45,10 @@ Record one of the following outcomes against the User Story or in the Phase 02 w
 | Outcome | Meaning | Permitted action |
 |---|---|---|
 | **Ready** | All in-scope criteria can be analyzed from the approved baseline. Any absent input is not needed to understand the approved requirements or perform the applicable analysis. | Begin full Phase 02 analysis. |
-| **Ready with unaffected work only** | A question or missing required input blocks specific criteria or areas, while at least one independent area can proceed. This does not mean the entire User Story is Ready. | Identify permitted and blocked work separately. Analyze only unaffected areas; do not create finalized scenarios or Test Cases for blocked areas. |
+| **Ready with unaffected work only** | A question or missing required input blocks specific criteria or areas, while at least one independent area can proceed. This does not mean the entire User Story is Ready. | Identify permitted and blocked work separately. Analyze only unaffected areas; do not create finalized Test Cases for blocked areas. |
 | **Not Ready** | A required approval, scope, or baseline is missing, or no meaningful analysis can proceed without a missing required input. | Pause Phase 02 analysis until the gap is addressed. If only some work is affected, use Ready with unaffected work only instead. |
 
-For **Ready with unaffected work only**, record readiness per Acceptance Criterion or other independently analyzable work unit as **Ready for analysis** or **Blocked**, including the reason and dependency for each blocked item. The overall User Story remains partially ready, not fully Ready. For example, if AC-01 and AC-03 are independent of an unanswered rule affecting AC-02, analysis may proceed for AC-01 and AC-03, but do not finalize scenarios or Test Cases for AC-02.
+For **Ready with unaffected work only**, record readiness per Acceptance Criterion or other independently analyzable work unit as **Ready for analysis** or **Blocked**, including the reason and dependency for each blocked item. The overall User Story remains partially ready, not fully Ready. For example, if AC-01 and AC-03 are independent of an unanswered rule affecting AC-02, analysis may proceed for AC-01 and AC-03, but do not finalize Test Cases for AC-02.
 
 For every gap or unavailable input, record:
 
@@ -89,7 +89,7 @@ After an approved requirement or scope change:
 2. Update the User Story and Acceptance Criterion baseline.
 3. Identify the earliest affected phase and deliverable.
 4. Re-assess readiness and update affected Phase 02 analysis and deliverables using the approved baseline.
-5. Re-run the applicable Phase 02 analysis and review checklists against affected deliverables. Use `review-test-cases-and-traceability` when Test Scenarios or Test Cases have been created or changed. Advance only when the applicable review criteria pass; escalate concerns to the assigned User Story QC as required by `qc-workflow.md`.
+5. Re-run the applicable Phase 02 analysis and review checklists against affected deliverables. Use `review-test-cases-and-traceability` when Test Cases or their requirement traceability have been created or changed. Advance only when the applicable review criteria pass; escalate concerns to the assigned User Story QC as required by `qc-workflow.md`.
 
 The previous readiness outcome is not carried forward after an approved baseline change. An approved change does not replace the readiness check or Gate 02.
 
@@ -108,7 +108,7 @@ Do not hide a question in chat or silently assume a result. Add a new question t
 
 Meeting the entry gate permits analysis to begin but does not approve it.
 
-Before Phase 02 advances, the Test Design Agent runs `review-test-cases-and-traceability` against the Gate 02 AI review checklist for the exact artifact version. A passing checklist advances the work without routine QC approval. The assigned User Story QC reviews escalated concerns and records required testing dispositions. Gate 02 requires:
+After readiness, the Test Design Agent invokes `design-test-cases` with the approved Acceptance Criteria and relevant resolved Open Questions answers to draft Test Cases. Before Phase 02 advances, it runs `review-test-cases-and-traceability` against the Gate 02 AI review criteria and applicable Test Case review items in `test-case-review-checklist.md` for the exact draft versions. A passing review advances the work without routine QC approval. The assigned User Story QC reviews escalated concerns and records required testing dispositions. Gate 02 requires:
 
 - every Acceptance Criterion has appropriate test coverage or a documented rationale for exclusion;
 - every question is `Resolved` or has a human team member's reasoned `Remove` disposition;
@@ -129,7 +129,7 @@ This checklist summarizes the entry criteria in Section 3. It does not replace t
 - [ ] Actor, outcome, business context, and assessable Acceptance Criteria are understandable.
 - [ ] Dependencies, references, environment, and test-data inputs are identified; missing inputs are assessed for necessity and impact, and only dependent work is blocked.
 - [ ] The linked Open Questions Task and all Discussion entries have been reviewed, if a task exists.
-- [ ] Each Acceptance Criterion or independent work area is identified as ready for analysis or blocked; blocked areas have no finalized scenarios or Test Cases.
+- [ ] Each Acceptance Criterion or independent work area is identified as ready for analysis or blocked; blocked areas have no finalized Test Cases.
 - [ ] Requirement or scope changes follow the approved change process.
 - [ ] The proposed/authorized readiness outcome, evidence, gap owners, next actions, reviewer, and assigned QC are recorded as required by project governance.
 - [ ] The record remains distinct from Gate 02 approval.

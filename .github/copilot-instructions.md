@@ -24,7 +24,7 @@ Before performing a task, read the relevant project guidance. Do not rely on fil
 | Understand the end-to-end process | `qc-workflow.md` |
 | Assess requirement readiness | `definition-of-ready.md` |
 | Assess phase or workflow completion | `definition-of-done.md` |
-| Create or review test cases | `test-case-standards.md` and `test-checklist.md` |
+| Create or review test cases | `test-case-standards.md` and `test-case-review-checklist.md` |
 | Design or implement automation | `Automation-Guidelines/automation-architecture.md` and `Automation-Guidelines/playwright-guidelines.md` |
 | Store design artifacts or execution evidence | `repository-structure.md` |
 | Prepare the final Test Execution Report | `qc-workflow.md`, `definition-of-done.md`, `Reporting-Guidelines/test-execution-report-template.md` and `repository-structure.md` |
@@ -35,8 +35,8 @@ If guidance is missing, unclear or contradictory, identify the gap and ask for c
 
 - Follow the approved User Story, Acceptance Criteria and relevant resolved answers in its linked Open Questions Task, when one exists.
 - Do not infer product behavior, acceptance criteria, scope or expected results from unanswered or partially resolved questions.
-- Keep requirement analysis, test scenarios, reusable Test Cases, automation implementation and execution results as distinct artifacts.
-- Maintain traceability to the source User Story, Acceptance Criteria, Test Scenario and Azure DevOps Test Case wherever applicable.
+- Keep requirement analysis, test design, reusable Test Cases, automation implementation and execution results distinct; record test scenarios within Test Case design rather than as separate artifacts.
+- Maintain traceability to the source User Story, Acceptance Criteria and Azure DevOps Test Case, with scenario coverage captured in the Test Case where applicable.
 - Use the project's existing identifiers. Never invent an Azure DevOps work-item ID.
 - Make outputs concise, reviewable and suitable for version control.
 - Distinguish facts from assumptions, questions, risks and recommendations.
@@ -76,7 +76,7 @@ For C# and Playwright .NET automation:
 - Keep assertions in test code; page objects should encapsulate page interaction, not own test assertions.
 - Keep tests independent and deterministic, with isolated browser contexts and suitable test data.
 - Keep configuration external to test logic and never commit secrets.
-- Map automated tests to approved Test Scenario and Test Case identifiers.
+- Map automated tests to approved Test Case identifiers and their requirement coverage.
 
 ## 8. Repository and artifact rules
 

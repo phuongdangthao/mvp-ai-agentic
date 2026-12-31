@@ -6,7 +6,7 @@ Define the structure and design rules for the project's automated test framework
 
 The architecture should make tests readable as business behavior, keep browser mechanics reusable, and make failures diagnosable. Test code verifies approved requirements; it must not redefine product behavior or expected results.
 
-This document is subordinate to [qc-workflow.md](../qc-workflow.md), [definition-of-done.md](../definition-of-done.md), [definition-of-ready.md](../definition-of-ready.md), [test-case-standards.md](../test-case-standards.md), and [test-checklist.md](../test-checklist.md). Where project-specific automation conventions differ, preserve the global lifecycle, traceability, approval, open-question, evidence and change-control rules.
+This document is subordinate to [qc-workflow.md](../qc-workflow.md), [definition-of-done.md](../definition-of-done.md), [definition-of-ready.md](../definition-of-ready.md), [test-case-standards.md](../test-case-standards.md), and [test-case-review-checklist.md](../test-case-review-checklist.md). Where project-specific automation conventions differ, preserve the global lifecycle, traceability, approval, open-question, evidence and change-control rules.
 
 ## 2. Core principles
 
@@ -17,8 +17,8 @@ This document is subordinate to [qc-workflow.md](../qc-workflow.md), [definition
 - Keep test intent in test classes and UI interaction details in page or component objects.
 - Prefer explicit, user-visible behavior and resilient locators over implementation details.
 - Make configuration and test data external to test logic where practical; never store secrets in source control.
-- Keep each test independent, deterministic, and traceable to an approved test case or scenario.
-- Treat automation as implementation of an approved scenario. Do not infer behavior from unresolved requirements or open questions.
+- Keep each test independent, deterministic, and traceable to an approved Test Case.
+- Treat automation as implementation of an approved Test Case. Do not infer behavior from unresolved requirements or open questions.
 - Keep reusable test-case fields separate from execution: `Is Automated?` means suitability, `Is Implemented?` means script status, and run status is recorded only in the execution record.
 
 ## 3. Recommended solution structure
@@ -42,7 +42,7 @@ TestAutomation/
 
 | Area | Responsibility |
 |---|---|
-| `Tests` | NUnit test cases, scenario flow, and assertions about outcomes. |
+| `Tests` | NUnit tests implementing Test Case steps and asserting expected outcomes. |
 | `Fixtures` | NUnit setup and teardown, browser/context/page lifetime, and shared test infrastructure. |
 | `Pages` | Page objects that expose meaningful page actions and state. |
 | `Pages/Components` | Reusable UI sections with their own locators and behavior. |
@@ -60,10 +60,10 @@ You may split the framework into multiple projects later, for example `TestAutom
 
 ### NUnit test classes
 
-- Express one scenario or a small cohesive group of scenarios.
+- Implement one approved Test Case or a small cohesive group of related Test Cases.
 - Arrange the required data, call page/component methods, and assert observable outcomes.
 - Use `[Test]`, `[TestCase]`, `[Category]`, and other NUnit attributes consistently.
-- Include the Test Scenario ID and Test Case ID explicitly in test metadata or the project's traceability mechanism.
+- Include the Test Case ID or approved draft reference explicitly in test metadata or the project's traceability mechanism.
 - Avoid direct locator operations and long sequences of low-level Playwright calls.
 
 ### Test identity convention
@@ -73,16 +73,15 @@ Use stable IDs from the approved test basis. Do not invent Azure DevOps or requi
 ```csharp
 [Test]
 [Category("Smoke")]
-[Description("TC-001 | TS-001")]
+[Description("TC-001")]
 public async Task Valid_user_can_open_the_account_page()
 {
 }
 ```
 
 - `TC-*` identifies the reusable Test Case.
-- `TS-*` identifies the approved Test Scenario.
-- When a test covers multiple scenarios or cases, list every controlled mapping in the traceability record instead of hiding it in the method name.
-- Keep test method names readable and scenario-specific; IDs are metadata and traceability links, not replacements for clear test names.
+- When an automated test implements multiple Test Cases, list every controlled mapping in the traceability record instead of hiding it in the method name.
+- Keep test method names readable and behavior-specific; IDs are metadata and traceability links, not replacements for clear test names.
 
 ### Page objects
 
@@ -116,7 +115,7 @@ public sealed class SignInTests : UiTestBase
 {
     [Test]
     [Category("Smoke")]
-    [Description("TC-001 | TS-001")]
+    [Description("TC-001")]
     public async Task Valid_user_can_open_the_account_page()
     {
         var signInPage = new SignInPage(Page);
@@ -128,17 +127,17 @@ public sealed class SignInTests : UiTestBase
 }
 ```
 
-The test communicates the scenario and checks the result. `SignInPage` owns the form locators and sign-in interaction; `AccountPage` owns account-page state. Credentials should come from the approved secret/configuration mechanism, never a committed literal.
+The test implements the Test Case and checks its expected result. `SignInPage` owns the form locators and sign-in interaction; `AccountPage` owns account-page state. Credentials should come from the approved secret/configuration mechanism, never a committed literal.
 
 ## 6. NUnit lifecycle and isolation
 
 - Prefer one fresh browser context and page per test. A browser process may be shared only when contexts remain isolated and lifecycle is reliable.
 - Do not share mutable test data or authenticated state between tests unless a documented fixture explicitly guarantees isolation.
 - Use asynchronous setup and teardown for Playwright resources, and always dispose resources even after a failure.
-- Keep fixture setup limited to infrastructure and prerequisites. Scenario-specific actions belong in the test or a page object.
+- Keep fixture setup limited to infrastructure and prerequisites. Test Case-specific actions belong in the test or a page object.
 - Enable parallel execution only after confirming that test data, environment state, downloads, and artifacts are isolated.
 - Use NUnit parameterization for compact variations of the same behavior. Use separate tests where setup, intent, or expected outcomes differ materially.
-- Keep test identity, scenario/Test Case ID, environment/build and evidence convention stable enough for review and traceability.
+- Keep Test Case identity, environment/build and evidence convention stable enough for review and traceability.
 
 ## 7. Configuration and test data
 
@@ -151,7 +150,7 @@ The test communicates the scenario and checks the result. `SignInPage` owns the 
 
 ## 8. Traceability, diagnostics, and failure handling
 
-- Map each automated test to the approved Test Scenario, Test Case and Acceptance Criterion using the project's agreed ID convention.
+- Map each automated test to the approved Test Case and its Acceptance Criterion using the project's agreed ID convention.
 - Record the exact automation artifact version and the `review-test-scripts` result used for Gate 03. A passing AI checklist records `Passed — AI Checklist`; it is not human approval.
 - For every execution, keep actual result, status, tester, timestamp, environment/build, evidence and defect reference in the execution record. Do not add execution outcomes to the reusable test-case definition.
 - Keep checklist outcomes and execution outcomes separate:
@@ -162,7 +161,7 @@ The test communicates the scenario and checks the result. `SignInPage` owns the 
 | Gate 02–04 QC escalation disposition | Approved by the assigned QC, or a recorded corrective disposition against the exact artifact version |
 | Execution result | `Passed`, `Failed`, `Blocked` or `Not Run` |
 
-- Record test name, result, environment/build, and relevant scenario ID in execution output.
+- Record test name, result, environment/build, and relevant Test Case ID in execution output.
 - Capture screenshots, traces, logs, or video according to the project's evidence policy; retain artifacts for failed tests and any required audit evidence.
 - Preserve the original failure. Cleanup or artifact-collection errors should be reported without hiding the test's primary failure.
 - Distinguish product failures from automation, test data, and environment failures in the execution record.
@@ -174,7 +173,7 @@ The test communicates the scenario and checks the result. `SignInPage` owns the 
 - Commit the lock/version management files used by the repository.
 - Changes to framework conventions must preserve test traceability, isolation, and evidence requirements from the QC workflow.
 - Add a new shared abstraction only when its owner, scope, and benefit are clear to maintainers.
-- After an approved requirement or scope change, update the earliest affected scenario, test case and automation; re-run `review-test-scripts` for the changed automation artifact.
+- After an approved requirement or scope change, update the earliest affected Test Case and automation; re-run `review-test-scripts` for the changed automation artifact.
 - Make at most two correction cycles for a Gate 03 failure. Escalate ambiguity, product risk or scope decisions immediately, and escalate unresolved failed concerns after two cycles to the QC assigned to the User Story.
 - Do not alter approved requirements or scope, mark Open Questions `Resolved` or `Remove`, or infer missing product behavior. Those decisions belong to authorized human roles.
 
@@ -182,12 +181,12 @@ The test communicates the scenario and checks the result. `SignInPage` owns the 
 
 An automation change is ready for review when:
 
-- it implements an approved scenario and expected result;
+- it implements an approved Test Case and expected result;
 - responsibilities follow the boundaries in this document;
 - tests are isolated and use approved configuration and data practices;
 - failures provide enough context to diagnose the outcome;
 - relevant formatting/build/smoke checks required by the repository are complete; and
-- scenario-to-script traceability is recorded;
+- Test Case-to-script traceability is recorded;
 - `Is Automated?` and `Is Implemented?` use the test-case-standard values and remain distinguishable from execution status;
 - the exact artifact version and Gate 03 review outcome are linked; and
 - no unresolved open question is silently used as approved behavior.
@@ -198,5 +197,5 @@ An automation change is ready for review when:
 |---|---|
 | Document | Automation Architecture |
 | Applies to | Automated test-framework structure and maintainability |
-| Related documents | `../qc-workflow.md`, `../definition-of-done.md`, `../definition-of-ready.md`, `../test-case-standards.md`, `../test-checklist.md`, `playwright-guidelines.md` |
+| Related documents | `../qc-workflow.md`, `../definition-of-done.md`, `../definition-of-ready.md`, `../test-case-standards.md`, `../test-case-review-checklist.md`, `playwright-guidelines.md` |
 | Status | Proposed |

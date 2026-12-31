@@ -85,7 +85,7 @@ Review every Acceptance Criterion individually.
 ### 4.1 Overall Acceptance Criteria Assessment
 
 \[Summarize completeness, consistency, observability and any missing
-conditions. Do not create test scenarios in this section.\]
+conditions. Do not design Test Cases in this section.\]
 
 ## 5. Requirement Gaps and Ambiguities
 
@@ -215,8 +215,7 @@ Ready\]
   --------------------------------------------------------------------------
 
 For `Ready with unaffected work only`, explicitly distinguish ready and
-blocked work. Do not finalize scenarios or Test Cases for blocked
-requirements.
+blocked work. Do not finalize Test Cases for blocked requirements.
 
 ## 10. Recommendations and Next Actions
 

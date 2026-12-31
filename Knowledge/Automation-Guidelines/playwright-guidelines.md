@@ -4,7 +4,7 @@
 
 These guidelines define how to write and maintain browser tests using **Microsoft.Playwright for .NET** with **NUnit**. They complement [automation-architecture.md](automation-architecture.md), which defines framework responsibilities and project structure.
 
-The Playwright implementation must also follow [qc-workflow.md](../qc-workflow.md), [definition-of-done.md](../definition-of-done.md), [test-case-standards.md](../test-case-standards.md), and [test-checklist.md](../test-checklist.md). Scripts implement the approved scenario and expected result; they do not create or change product behavior, requirements or scope.
+The Playwright implementation must also follow [qc-workflow.md](../qc-workflow.md), [definition-of-done.md](../definition-of-done.md), [test-case-standards.md](../test-case-standards.md), and [test-case-review-checklist.md](../test-case-review-checklist.md). Scripts implement approved Test Cases and their expected results; they do not create or change product behavior, requirements or scope.
 
 ## 2. Locators
 
@@ -36,7 +36,7 @@ private ILocator SaveButton => _page.GetByRole(AriaRole.Button, new() { Name = "
 - Use NUnit assertions as the standard for test outcomes. Use Playwright locator actions and explicit waits for synchronization.
 - Assert observable behavior that corresponds to the approved expected result: visible content, enabled state, URL, or user-visible result.
 - Keep assertions in test code so each test clearly states why it passes or fails.
-- Map assertions and scenarios to the approved Test Scenario ID and Test Case ID; do not add an expectation that is unsupported by the test basis without documenting and reviewing the gap.
+- Map assertions to the approved Test Case ID and its requirement basis; do not add an expectation that is unsupported by the test basis without documenting and reviewing the gap.
 - Avoid asserting implementation details such as internal class names, hidden fields, or framework state unless that is explicitly the test objective.
 - Include useful assertion messages when the mismatch would otherwise be unclear.
 - Avoid assertions that are weaker than the requirement, such as checking only that a page loaded when the scenario requires a completed transaction.
@@ -106,7 +106,7 @@ public sealed class SignInPage
 
 ## 8. Network and API use
 
-- Mock or intercept network calls only when isolation is intentional and the scenario's purpose remains valid.
+- Mock or intercept network calls only when isolation is intentional and the Test Case's purpose remains valid.
 - Do not mock the system behavior that the test is meant to verify.
 - For API-assisted setup, keep setup separate from UI assertions and record enough context to diagnose setup failures.
 - Wait for a specific request/response when it is part of the behavior; avoid broad network-idle waits.
@@ -138,13 +138,13 @@ public sealed class SignInPage
 - Capture a screenshot and Playwright trace for failed tests when the project configuration supports it and the artifacts do not expose sensitive data.
 - Attach artifacts to the NUnit result or CI report using the team's reporting convention.
 - Prefer trace artifacts for diagnosing action timelines, locator resolution, and network activity; review and redact sensitive data before sharing externally.
-- Keep artifact naming unique across parallel tests and include Test Case and Test Scenario IDs where practical.
+- Keep artifact naming unique across parallel tests and include the Test Case ID or draft reference where practical.
 - Follow the repository structure and artifact naming convention defined by the project. Do not define a competing evidence location inside the automation framework.
 - Record a separate execution result for every run: actual result, status (`Passed`, `Failed`, `Blocked` or `Not Run`), tester, timestamp, environment/build and repository-relative evidence reference.
-- For a failed run, link the affected requirement or scenario, retain sufficient evidence and create a defect draft only through the approved defect workflow.
+- For a failed run, link the affected requirement and Test Case, retain sufficient evidence and create a defect draft only through the approved defect workflow.
 
 ## 12. Review checklist
-- [ ] The test maps to an approved scenario, Test Case ID and expected result.
+- [ ] The test maps to an approved Test Case ID and expected result.
 - [ ] Locators are user-facing or intentionally stable test IDs.
 - [ ] Synchronization uses observable conditions rather than fixed delays.
 - [ ] Assertions verify the required user-visible outcome.
@@ -164,5 +164,5 @@ public sealed class SignInPage
 |---|---|
 | Document | Playwright Guidelines (C# and NUnit) |
 | Applies to | Browser automation implementation and review |
-| Related documents | `../qc-workflow.md`, `../definition-of-done.md`, `../test-case-standards.md`, `../test-checklist.md`, `automation-architecture.md` |
+| Related documents | `../qc-workflow.md`, `../definition-of-done.md`, `../test-case-standards.md`, `../test-case-review-checklist.md`, `automation-architecture.md` |
 | Status | Proposed |

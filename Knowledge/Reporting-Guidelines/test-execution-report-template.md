@@ -40,9 +40,9 @@
 
 ### 3.1 In Scope
 
-| User Story / Requirement | Feature / Area | Acceptance Criteria | Planned Test Scenarios |
+| User Story / Requirement | Feature / Area | Acceptance Criteria | Planned Test Cases |
 |---|---|---|---|
-| [ADO ID and link] | [Feature] | [AC IDs] | [TS IDs / count] |
+| [ADO ID and link] | [Feature] | [AC IDs] | [Test Case IDs / count] |
 
 ### 3.2 Out of Scope / Exclusions
 
@@ -98,19 +98,18 @@
 
 Report coverage using explicit denominators and the approved in-scope baseline. Do not treat execution completion as requirement coverage.
 
-### 6.1 Requirement and Scenario Coverage
+### 6.1 Requirement and Test Case Coverage
 
 | Coverage Measure | Covered | Total In Scope | Coverage % | Exclusions / Notes |
 |---|---:|---:|---:|---|
 | Acceptance Criteria | [n] | [n] | [%] | [Notes] |
-| Test Scenarios | [n] | [n] | [%] | [Notes] |
 | Test Cases | [n] | [n] | [%] | [Notes] |
 
-**Coverage definition:** Document what qualifies as covered for each measure. List excluded items separately with their rationale and approval reference. Identify any partially covered requirement or scenario.
+**Coverage definition:** Document what qualifies as covered for each measure. List excluded items separately with their rationale and approval reference. Identify any partially covered requirement or Test Case coverage.
 
 ### 6.2 Coverage Gaps
 
-| User Story / AC / Scenario | Gap | Impact | Disposition / Owner |
+| User Story / AC / Test Case | Gap | Impact | Disposition / Owner |
 |---|---|---|---|
 | [ID] | [Gap or `None`] | [Impact] | [Disposition and owner] |
 
@@ -148,9 +147,9 @@ A failed test is not automatically a product defect. Link each failure to its in
 
 ## 8. Failed, Blocked and Not Run Tests
 
-| Test Case ID | Test Scenario ID | Status | Actual Result / Reason | Classification | Defect / Investigation | Evidence |
-|---|---|---|---|---|---|---|
-| [TC ID] | [TS ID] | [Failed / Blocked / Not Run] | [Observed result or reason] | [Classification] | [Reference] | [Path] |
+| Test Case ID / Draft Reference | Status | Actual Result / Reason | Classification | Defect / Investigation | Evidence |
+|---|---|---|---|---|---|
+| [TC ID or draft ref] | [Failed / Blocked / Not Run] | [Observed result or reason] | [Classification] | [Reference] | [Path] |
 
 [If there are no such tests, state `None` and confirm this against the execution results.]
 
@@ -215,7 +214,7 @@ Only the assigned project QC may record the Gate 05 QC approval. For `Conditiona
 - [ ] Report scope matches the approved Test Plan and requirement baseline.
 - [ ] Execution counts reconcile with source results.
 - [ ] Status percentages use stated denominators.
-- [ ] Acceptance Criteria, Test Scenario and Test Case coverage are traceable.
+- [ ] Acceptance Criteria and Test Case coverage are traceable.
 - [ ] Defects and failure classifications are supported by records.
 - [ ] Failed, Blocked and Not Run tests have explanations and references.
 - [ ] Risks, exclusions, limitations and exceptions are visible.

@@ -34,7 +34,7 @@ This proposal establishes a controlled testing lifecycle in which GitHub Copilot
 
 - Standardize how AI is used throughout the testing lifecycle.
 - Use approved requirements and artifacts as controlled inputs to downstream phases.
-- Maintain traceability from approved project requirements and User Stories in the agreed work-item source to test scenarios, automation scripts, execution results and evidence.
+- Maintain traceability from approved project requirements and User Stories in the agreed work-item source to Test Cases, automation scripts, execution results and evidence.
 - Work from approved requirements, including User Stories and Acceptance Criteria in Azure DevOps; the AI Agent does not create or modify product requirements or decide product scope.
 - Require explicit human QC decisions at Gates 01 and 05 and for escalated Phases 02–04 items.
 - Run the existing Phase 02, 03 and 04 approval criteria as AI review checklists without routine QC approval when every check passes.
@@ -80,7 +80,7 @@ This proposal establishes a controlled testing lifecycle in which GitHub Copilot
   - Phase 02: **Review Test Cases and Traceability** (`review-test-cases-and-traceability`) uses the Gate 02 AI review checklist.
   - Phase 03: **Review Test Scripts** (`review-test-scripts`) uses the Gate 03 AI review checklist.
   - Phase 04: **Review Test Execution and Evidence** (`review-test-execution-and-evidence`) uses the Gate 04 AI review checklist.
-- The corresponding phase Agent invokes the skill after producing or updating its artifact.
+- The corresponding phase Agent invokes the skill after producing or updating its artifact. For Phase 02, `design-test-cases` first creates Test Case drafts; then `review-test-cases-and-traceability` reviews those drafts using the Gate 02 criteria and applicable case-level items in `test-case-review-checklist.md`.
 - The Agent records the checklist version, artifact version, each check's result, supporting evidence, findings and final outcome.
 - If every checklist item passes, the Agent records `Passed — AI Checklist` and advances the artifact to the next approved phase without routine QC review.
 - If one or more items fail, the Agent makes corrections and reruns the checklist. **Correction cycle 1** is the first correction and rerun; **correction cycle 2** is the second correction and rerun. No third correction cycle is permitted.
@@ -97,9 +97,11 @@ This proposal establishes a controlled testing lifecycle in which GitHub Copilot
 
 ### Phase 02 — Requirement Analysis & Test Design
 
-- Analyze approved, in-scope User Stories and Acceptance Criteria from the agreed source; create the Test Checklist, Test Scenarios and traceability.
+- Invoke the Phase 02 **Design Test Cases** skill (`design-test-cases`) using approved, in-scope User Stories, Acceptance Criteria and relevant resolved answers in the linked Open Questions Task. It designs reusable Test Case drafts according to [Test Case Standards](test-case-standards.md) and maintains requirement traceability.
 
-**Gate 02:** The Test Design Agent invokes **Review Test Cases and Traceability** (`review-test-cases-and-traceability`) against the Gate 02 criteria checklist. A passing checklist advances the story without routine QC approval. The assigned QC reviews only escalated concerns or dispositions.
+**Gate 02:** After design, the Test Design Agent invokes **Review Test Cases and Traceability** (`review-test-cases-and-traceability`) against the Gate 02 criteria and the applicable case-level review items in [Test Case Review Checklist](test-case-review-checklist.md). Record results against the exact draft versions. After a passing review and any resolved escalation, create or update the Azure DevOps Test Case work items and verify their assigned IDs, relationships and steps. A passing checklist advances the story without routine QC approval. The assigned QC reviews only escalated concerns or dispositions.
+
+The Gate 02 criteria and [Test Case Review Checklist](test-case-review-checklist.md) are review instruments for the reusable Test Cases required by `test-case-standards.md`; they are not test artifacts or substitutes for the cases.
 
 ### Phase 03 — Test Automation Development
 
@@ -177,18 +179,18 @@ This proposal establishes a controlled testing lifecycle in which GitHub Copilot
 4. Analyze each User Story and its Acceptance Criteria together with the retrieved open-question context.
 5. Identify positive, negative, boundary and exception scenarios.
 6. Flag missing, ambiguous, conflicting or non-testable Acceptance Criteria.
-7. Create a high-level Test Checklist and detailed Test Scenarios.
-8. Map each scenario to its User Story and Acceptance Criteria.
-9. Check for duplicate scenarios, coverage gaps and unclear expected results.
-10. Invoke `review-test-cases-and-traceability` against the Gate 02 AI review checklist and record the exact result for the artifact version.
+7. Invoke `design-test-cases` to design reusable Test Case drafts using the fields, naming, data, coverage and traceability rules in [Test Case Standards](test-case-standards.md). Use each User Story's Acceptance Criteria and relevant resolved Open Questions answers as the test basis.
+8. Ensure cases cover applicable positive, negative, boundary and exception conditions; record preconditions, steps and observable expected results.
+9. Check for duplicate cases, coverage gaps, unclear expected results and unresolved requirement dependencies. Do not finalize cases for blocked requirements.
+10. Invoke `review-test-cases-and-traceability` against the Gate 02 AI review criteria and applicable case-level review items in [Test Case Review Checklist](test-case-review-checklist.md); record results for the exact draft versions.
+11. After a passing review and any resolved escalation, create or update Azure DevOps Test Case work items, verify their relationships and steps, and record system-assigned IDs against the draft references.
 
 #### Expected outputs
 
 | **Deliverable** | **Contents** |
 | :- | :- |
-| Test Checklist | A high-level checklist organized by feature and Acceptance Criterion. Use the [Test Checklist](test-checklist.md) format for the unique ID, test basis, objective, test level/type, applicable test-case type, priority, scenario reference, coverage type and disposition. |
-| Test Scenarios | Scenario ID, linked requirement, preconditions, steps and expected results. |
-| Requirement Traceability Matrix | Mapping between User Stories, Acceptance Criteria and Test Scenarios. |
+| Test Cases | Reviewed reusable Test Case drafts, then verified Azure DevOps definitions using configured fields and relationships; preserve the draft-reference-to-system-ID mapping. Follow [Test Case Standards](test-case-standards.md). |
+| Requirement Traceability | Mapping between User Stories, Acceptance Criteria, relevant resolved Open Questions answers, and Test Cases, using configured relationships or explicit references. |
 | Requirement Gap Report | Missing, ambiguous, conflicting or non-testable requirements. |
 
 #### Gate 02 — AI review checklist
@@ -200,7 +202,8 @@ This proposal establishes a controlled testing lifecycle in which GitHub Copilot
 - Requirement gaps and assumptions are visible and have an owner or disposition.
 - Positive, negative, boundary and relevant edge cases are considered.
 - Preconditions, steps and expected results are clear and testable.
-- Traceability to the source User Story and Acceptance Criteria is maintained.
+- Each Test Case follows `test-case-standards.md`, has a distinct draft reference until assigned an ID, and has traceability to its source User Story and Acceptance Criteria.
+- Coverage mapping identifies Acceptance Criteria without a Test Case or records a reasoned exclusion.
 
 **Outcome:** If all items pass, record `Passed — AI Checklist` and advance. Correct and rerun failed items for up to two cycles. Immediately escalate ambiguity, product risk or scope decisions; otherwise escalate unresolved failed items after two cycles.
 
@@ -208,7 +211,7 @@ This proposal establishes a controlled testing lifecycle in which GitHub Copilot
 
 #### Inputs
 
-- AI-checklist-passed Test Scenarios. If Phase 02 was escalated, use only the corrected scenario version and recorded QC disposition.
+- AI-checklist-passed Test Cases. If Phase 02 was escalated, use only the corrected case version and recorded QC disposition.
 - Existing automation framework, repository structure and coding standards.
 - Environment configuration, test data requirements and secrets-handling rules.
 
@@ -216,7 +219,7 @@ This proposal establishes a controlled testing lifecycle in which GitHub Copilot
 
 1. Inspect the existing framework before creating or changing code.
 2. Identify reusable page objects, actions, fixtures, helpers and conventions.
-3. Design the automation approach and map each automated test to its Test Scenario ID.
+3. Design the automation approach and map each automated test to its Test Case ID or distinct draft reference.
 4. Implement Playwright automation using C# and the agreed test framework (for example, NUnit).
 5. Implement reliable locators, assertions, waits, setup and teardown.
 6. Prepare or reference test data and configuration safely.
@@ -228,22 +231,22 @@ This proposal establishes a controlled testing lifecycle in which GitHub Copilot
 
 | **Deliverable** | **Contents** |
 | :- | :- |
-| Automation Scripts | Playwright + C# test code implementing approved scenarios. |
+| Automation Scripts | Playwright + C# test code implementing approved Test Cases. |
 | Reusable Components | Page objects, actions, fixtures, helpers and assertions. |
 | Test Data / Configuration | Documented data requirements and safe environment configuration. |
-| Automation Mapping | Test Scenario ID mapped to automated test name or ID. |
+| Automation Mapping | Test Case ID or distinct draft reference mapped to automated test name or ID. |
 | Code Review / Validation Report | Build and validation results, identified issues and limitations. |
 
 #### Gate 03 — AI review checklist
 
 **Review skill:** Review Test Scripts (`review-test-scripts`)
 
-- The implementation matches the approved scenario and expected result.
+- The implementation matches the approved Test Case steps and expected result.
 - Locators and assertions are reliable and meaningful.
 - Reusable components follow the agreed framework and coding standards.
 - Test data, configuration and secrets are handled safely.
 - The solution builds and passes the required initial validation.
-- The mapping between scenarios and automated tests is complete.
+- The mapping between Test Cases and automated tests is complete.
 
 **Outcome:** If all items pass, record `Passed — AI Checklist` and advance. Correct and rerun failed items for up to two cycles. Immediately escalate ambiguity, product risk or scope decisions; otherwise escalate unresolved failed items after two cycles.
 
@@ -251,7 +254,7 @@ This proposal establishes a controlled testing lifecycle in which GitHub Copilot
 
 #### Inputs
 
-- AI-checklist-passed automation scripts and Test Scenarios. If Phase 03 was escalated, use only the User Story QC-dispositioned corrected automation version.
+- AI-checklist-passed automation scripts and Test Cases. If Phase 03 was escalated, use only the User Story QC-dispositioned corrected automation version.
 - Available test environment, test accounts and approved test data.
 - Execution configuration and environment readiness criteria.
 
@@ -271,12 +274,12 @@ This proposal establishes a controlled testing lifecycle in which GitHub Copilot
 
 | **Deliverable** | **Contents** |
 | :- | :- |
-| Execution Report | Test ID, status, expected result, actual result, timestamp and environment/build. |
+| Execution Report | Test Case ID or distinct draft reference, status, expected result, actual result, timestamp and environment/build. |
 | Screenshots | Visual evidence linked to the relevant test and step. |
 | Execution Logs | Diagnostic logs and error details. |
 | Playwright Traces | Browser actions and diagnostic information for investigation. |
 | Defect / Bug Drafts | Potential issue, linked User Story, reproduction steps, impact and supporting evidence. Submit to the QC assigned to the User Story for approval; create in Azure DevOps only after approval. |
-| Result Mapping | Test Scenario ID linked to its execution result and evidence locations. |
+| Result Mapping | Test Case ID or distinct draft reference linked to its execution result and evidence locations. |
 
 #### Recommended execution statuses
 
@@ -315,7 +318,7 @@ After the AI checklist passes and all required defect-draft approvals are comple
 #### AI Agent activities
 
 - Consolidate execution results across the approved scope.
-- Calculate execution statistics and requirement/scenario coverage using defined denominators.
+- Calculate execution statistics and requirement/Test Case coverage using defined denominators.
 - Summarize passed, failed, blocked and not-run tests.
 - Summarize defects by severity, status and affected functionality.
 - Identify residual risks, exclusions and outstanding dependencies.
@@ -400,8 +403,8 @@ The Enabler does not:
 | **Phase / deliverable** | **Approver** |
 | :- | :- |
 | Phase 01: Test Strategy, Test Plan and project-level Risk Assessment | QC assigned to the project |
-| Phase 02: Test Checklist, Test Scenarios and traceability | `review-test-cases-and-traceability`; QC assigned to the User Story only for escalation or recorded disposition |
-| Phase 03: Automation scripts, components and scenario mapping | `review-test-scripts`; QC assigned to the User Story only for escalation or recorded disposition |
+| Phase 02: Test Cases and requirement traceability | `review-test-cases-and-traceability`; QC assigned to the User Story only for escalation or recorded disposition |
+| Phase 03: Automation scripts, components and Test Case mapping | `review-test-scripts`; QC assigned to the User Story only for escalation or recorded disposition |
 | Phase 04: Execution results and evidence | `review-test-execution-and-evidence`; QC assigned to the User Story only for escalation or defect-draft approval |
 | Defect / Bug draft, before creation in Azure DevOps | QC assigned to the linked User Story |
 | Phase 05: Consolidated Final Test Execution Report and sign-off | QC assigned to the project for project-wide Phases 01 and 05 |
@@ -418,7 +421,7 @@ Use a main Testing Orchestrator Agent to coordinate specialized Agents. Start wi
 | :- | :- | :- |
 | Testing Orchestrator | Coordinates phases, checks prerequisites, tracks status and routes work for review. | Phase status, approved artifact references and next action. |
 | Test Planning Agent | Analyzes project documents and drafts strategy, plan and risk assessment. | Draft strategy, plan, assumptions and open questions. |
-| Test Design Agent | Analyzes approved, in-scope User Stories, creates testing artifacts, and invokes `review-test-cases-and-traceability` against the Gate 02 checklist. | Test Checklist, Test Scenarios, coverage mapping, requirement gaps and Gate 02 review record. |
+| Test Design Agent | Invokes `design-test-cases` on approved, in-scope User Stories, then invokes `review-test-cases-and-traceability` against the Gate 02 criteria and `test-case-review-checklist.md`. | Reviewed Test Cases, requirement coverage mapping, requirement gaps and Gate 02 review record. |
 | Automation Agent | Implements and validates Playwright + C# automation, and invokes `review-test-scripts` against the Gate 03 checklist. | Code changes, test mapping, build/validation results and Gate 03 review record. |
 | Execution Agent | Runs approved tests, collects evidence and failure diagnostics, and invokes `review-test-execution-and-evidence` against the Gate 04 checklist. | Execution results, evidence index, defect drafts and Gate 04 review record submitted to the QC assigned to the User Story when escalated or required. |
 | Reporting Agent | Consolidates results, coverage, defects and risks into a report. | Final report and exit-criteria assessment. |
@@ -506,7 +509,7 @@ The AI Development Enabler maintains these shared implementation assets, propose
 - **Remove permission:** any human team member working on the User Story may mark a question Remove and must record the reason. For Phase 01, the project-assigned QC may mark Remove. The AI Agent may not mark Remove.
 - **Task closure permission:** after the Phase 04 AI checklist passes and all required defect-draft approvals are complete, or after escalated concerns are resolved, the PO closes the User Story's Task only when no question is New or Resolved partially and any scope changes follow the approved process. The AI Agent and QC do not close the Task. The Agent must not disposition deferred scope.
 
-For an Azure DevOps Free setup without Azure Test Plans, an initial implementation can store test scenarios and reports as Markdown/JSON in the repository or as appropriately structured work items. This avoids making Azure Test Plans a prerequisite for the pilot.
+For an Azure DevOps Free setup without Azure Test Plans, an initial implementation can store Test Case definitions and reports as Markdown/JSON in the repository or as appropriately structured work items. This avoids making Azure Test Plans a prerequisite for the pilot.
 
 ## 8. Implementation roadmap
 
@@ -514,7 +517,7 @@ For an Azure DevOps Free setup without Azure Test Plans, an initial implementati
 
 2. **Planning Agent:** Pilot document analysis and generation of Test Strategy, Test Plan and risk assessment.
 
-3. **Test Design Agent:** Integrate with Azure DevOps and generate checklist, scenarios and traceability; configure `review-test-cases-and-traceability`.
+3. **Test Design Agent:** Integrate with Azure DevOps, configure `design-test-cases` to draft Test Cases and requirement traceability according to `test-case-standards.md`, and configure `review-test-cases-and-traceability` to review them using the Gate 02 criteria and `test-case-review-checklist.md`.
 
 4. **Automation Agent:** Generate and validate Playwright + C# scripts against the existing framework; configure `review-test-scripts`.
 
@@ -531,8 +534,8 @@ For an Azure DevOps Free setup without Azure Test Plans, an initial implementati
 | **Measure** | **What to evaluate** |
 | :- | :- |
 | Requirement traceability | Mapped in-scope Acceptance Criteria / total in-scope Acceptance Criteria. |
-| Scenario quality | Accepted scenarios / submitted scenarios; also report rework cycles and requirement gaps by source. |
-| Automation quality | Successful builds / build attempts; scenario-to-script mapping completion; maintainability findings; flaky executions / execution attempts. |
+| Test Case quality | Accepted Test Cases / submitted Test Cases; also report rework cycles and requirement gaps by source. |
+| Automation quality | Successful builds / build attempts; Test Case-to-script mapping completion; maintainability findings; flaky executions / execution attempts. |
 | Execution reliability | Repeatable executions / repeat executions attempted; and correct product-versus-test/environment classifications / total investigated failures. |
 | Evidence completeness | Results with all required, accessible evidence / total results requiring evidence. |
 | QC efficiency | Median human review time for Gates 01 and 05 plus QC escalations and required defect-draft approvals; also report human review cycles per deliverable. |
@@ -568,7 +571,7 @@ The AI Development Enabler collects and reports the agreed measures and feedback
 
 ## 11. Recommended first deliverable
 
-Before building all Agents, create a Testing AI Operating Model package containing: (1) the five-phase workflow, (2) input/output templates for each phase, (3) Gate 01 and Gate 05 human approval checklists plus the Phase 02–04 AI checklists, (4) the three named review skill assignments, (5) correction-loop and escalation rules, (6) status and review-record definitions, (7) shared Copilot instructions and (8) a pilot based on an upstream-approved User Story with representative test scenarios.
+Before building all Agents, create a Testing AI Operating Model package containing: (1) the five-phase workflow, (2) input/output templates for each phase, (3) Gate 01 and Gate 05 human approval checklists plus the Phase 02–04 AI checklists, (4) the three named review skill assignments, (5) correction-loop and escalation rules, (6) status and review-record definitions, (7) shared Copilot instructions and (8) a pilot based on an upstream-approved User Story with representative Test Cases.
 
 Recommended starting point: implement the Foundation and Planning Agent first. Validate the quality of the generated Test Strategy and Test Plan with QC, then proceed phase by phase.
 
@@ -581,7 +584,7 @@ Recommended starting point: implement the Foundation and Planning Agent first. V
 | Status | Proposed |
 | Technology focus | GitHub Copilot Agent, Azure DevOps, Playwright + C# |
 | Approval model | Human QC approval required at Gates 01 and 05 and for Phase 02–04 escalations; passing AI checklists advance Phases 02–04 |
-| Phase 02–04 skills | `review-test-cases-and-traceability`, `review-test-scripts`, `review-test-execution-and-evidence` |
+| Phase 02–04 skills | `design-test-cases`, `review-test-cases-and-traceability`, `review-test-scripts`, `review-test-execution-and-evidence` |
 | Capability owner | AI Development Enabler; QC approval authority remains independent |
 
 AI-assisted testing | QC-governed workflow

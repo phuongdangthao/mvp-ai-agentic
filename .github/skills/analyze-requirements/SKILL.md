@@ -1,10 +1,10 @@
 
 ---
-name: requirement-analysis
+name: analyze-requirements
 description: Analyze Azure DevOps User Stories and Acceptance Criteria, assess requirement readiness, identify gaps and ambiguities, and prepare a traceable requirement analysis report. Use when starting Phase 02 or reassessing requirements after an approved baseline change.
 ---
 
-# Requirement Analysis Skill
+# Analyze - Requirements
 
 ## 1. Purpose
 
@@ -28,7 +28,7 @@ Do not invent, modify, or approve business requirements.
 - Prepare a Requirement Analysis Report.
 
 ### Out of scope
-- Detailed test scenario design.
+- Detailed Test Case design.
 - Test Case creation.
 - Test automation implementation.
 - Test execution.
@@ -42,7 +42,7 @@ Use the following project documents as the source of QC standards:
 - `Knowledge/qc-workflow.md`
 - `Knowledge/definition-of-ready.md`
 - `Knowledge/definition-of-done.md`
-- `Knowledge/test-checklist.md`
+- `Knowledge/test-case-review-checklist.md`
 - `Knowledge/test-case-standards.md`
 - `Knowledge/Reporting-Guidelines/requirement-analysis-report-template.md`
 
@@ -187,7 +187,7 @@ Propose one of the following outcomes:
 
 For partial readiness, assess each Acceptance Criterion separately.
 
-Do not finalize scenarios or Test Cases for blocked requirements.
+Do not finalize Test Cases for blocked requirements.
 
 The AI assessment is a recommendation, not formal approval.
 

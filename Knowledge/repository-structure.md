@@ -21,8 +21,8 @@ projects only when the MVP demonstrates a practical need.
     supporting design artifacts and references in the repository.
 -   Keep test execution results and evidence in Git under a unique
     execution run.
--   Preserve traceability to Azure DevOps User Stories, Acceptance
-    Criteria, Test Scenarios and Test Cases.
+-   Preserve traceability from Azure DevOps User Stories and Acceptance
+    Criteria directly to Test Cases and execution records.
 -   Do not store credentials, access tokens, production data or other
     secrets in the repository.
 -   Use one .NET test project for the MVP. Split it into multiple
@@ -33,6 +33,11 @@ projects only when the MVP demonstrates a practical need.
 
 ## 3. Repository layout
 
+The diagram shows the repository conventions and intended locations, not
+an inventory of files that must already exist. Add files and folders as
+the corresponding approved work is implemented; do not create empty
+placeholders.
+
 ``` text
 AI-QC-Framework/
 ├── .github/
@@ -41,15 +46,13 @@ AI-QC-Framework/
 │   ├── instructions/
 │   ├── prompts/
 │   ├── skills/
-│   │   ├── requirement-analysis/
+│   │   ├── analyze-requirements/
 │   │   │   └── SKILL.md
-│   │   ├── test-design/
+│   │   ├── create-test-plan/
 │   │   │   └── SKILL.md
-│   │   ├── test-case-review/
+│   │   ├── create-test-strategy/
 │   │   │   └── SKILL.md
-│   │   ├── playwright-csharp-development/
-│   │   │   └── SKILL.md
-│   │   └── test-execution-reporting/
+│   │   └── design-test-cases/
 │   │       └── SKILL.md
 │   └── copilot-instructions.md
 │
@@ -57,20 +60,23 @@ AI-QC-Framework/
 │   ├── Automation-Guidelines/
 │   │   ├── automation-architecture.md
 │   │   └── playwright-guidelines.md
+│   ├── Planning-Guidelines/
+│   │   ├── test-plan-template.md
+│   │   └── test-strategy-template.md
 │   ├── Reporting-Guidelines/
+│   │   ├── requirement-analysis-report-template.md
 │   │   └── test-execution-report-template.md
 │   ├── definition-of-done.md
 │   ├── definition-of-ready.md
 │   ├── qc-workflow.md
 │   ├── test-case-standards.md
-│   └── test-checklist.md
+│   └── test-case-review-checklist.md
 │
 ├── AzureDevOps/
 │   └── Documentation/
 │
 ├── TestDesign/
 │   ├── RequirementAnalysis/
-│   ├── TestScenarios/
 │   └── TestCaseReviews/
 │
 ├── TestAutomation/
@@ -131,10 +137,6 @@ AI-QC-Framework/
                                       requirement notes and approved
                                       clarification references.
 
-  `TestDesign/TestScenarios/`         Detailed Test Scenarios and their
-                                      traceability to User Stories and
-                                      Acceptance Criteria.
-
   `TestDesign/TestCaseReviews/`       Test Case review reports and
                                       findings for the reviewed versions.
 
@@ -157,6 +159,11 @@ truth for reusable Test Case definitions. Do not create a parallel
 `TestDesign/TestCases/` library unless a demonstrated requirement needs
 version-controlled Test Case exports or drafts.
 
+The workflow names review skills for Test Cases, scripts, and execution
+evidence, but their corresponding `SKILL.md` definitions are not present
+in the current repository. Treat those names as workflow assignments
+until the skill definitions are added.
+
 ## 4. Test Design artifact organization
 
 Organize User Story-specific design artifacts by Azure DevOps work-item
@@ -170,9 +177,6 @@ TestDesign/
 │   └── US-1234/
 │       ├── requirement-analysis.md
 │       └── open-questions-reference.md
-├── TestScenarios/
-│   └── US-1234/
-│       └── test-scenarios.md
 └── TestCaseReviews/
     └── US-1234/
         └── test-case-review-v1.md
@@ -190,11 +194,11 @@ Conventions:
     review record or preserve the prior record in version control.
 -   Do not copy the complete Azure DevOps Test Case into the repository
     as a second source of truth.
--   Store only the information needed to support analysis, scenario
+-   Store only the information needed to support analysis, requirement
     traceability and review.
 
 The exact artifact content and review criteria are defined in
-`qc-workflow.md` and `test-checklist.md`.
+`qc-workflow.md` and `test-case-review-checklist.md`.
 
 ## 5. Test Automation solution structure
 
@@ -229,8 +233,7 @@ TestAutomation/
                                       operations.
 
   `Tests/`                            NUnit test classes mapped to
-                                      approved Test Scenarios and ADO
-                                      Test Cases.
+                                      approved ADO Test Cases.
 
   `Fixtures/`                         NUnit setup, teardown and shared
                                       test lifecycle support.
@@ -311,7 +314,7 @@ applicable:
 
 -   Run ID and execution date/time, including timezone.
 -   Azure DevOps User Story ID and relevant Acceptance Criteria.
--   Test Scenario ID and Azure DevOps Test Case ID.
+-   Azure DevOps Test Case ID or approved draft reference.
 -   Automation test name or identifier.
 -   Result status: `Passed`, `Failed`, `Blocked` or `Not Run`.
 -   Expected result and observed actual result.
@@ -370,8 +373,6 @@ assigned, use the approved draft reference. Never invent an ADO ID.
 
   Checklist item          `CHK-<number>`          `CHK-001`
 
-  Test Scenario           `TS-<number>`           `TS-001`
-
   Test Case               ADO system-assigned ID; `TC-12345`
                           draft reference before  
                           assignment              
@@ -416,17 +417,15 @@ Maintain these traceability relationships:
 ``` text
 Azure DevOps User Story
     └── Acceptance Criteria
-          └── Repository Test Scenario (TS)
-                └── Azure DevOps Test Case (TC)
-                      └── Repository Execution Run (RUN)
-                            ├── Actual result and status
-                            └── Evidence references
+          └── Azure DevOps Test Case (TC)
+                └── Repository Execution Run (RUN)
+                      ├── Actual result and status
+                      └── Evidence references
 ```
 
 For each repository artifact, include the relevant ADO work-item links
-or IDs. For each execution result, retain the Test Scenario and Test
-Case references so that a reviewer can trace the result back to the
-approved requirement.
+or IDs. For each execution result, retain the Test Case reference so
+that a reviewer can trace the result back to the approved requirement.
 
 Do not assume that a file's presence in Git means the corresponding
 Azure DevOps work item has been created or approved. Verify ADO
@@ -453,7 +452,7 @@ configuration and `.gitignore`.
                                       test artifacts
 
   Related documents                   `qc-workflow.md`,
-                                      `test-checklist.md`,
+                                      `test-case-review-checklist.md`,
                                       `test-case-standards.md`,
                                       `automation-architecture.md`,
                                       `playwright-guidelines.md`,

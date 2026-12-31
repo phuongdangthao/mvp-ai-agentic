@@ -70,8 +70,8 @@ Record Phase 01 questions in an Open Questions register beside each source docum
 
 | Review item | Decision / reference |
 |---|---|
-| Testing scope and exclusions | [Approved / conditions / pending; link] |
-| Test Strategy and Test Plan | [Approved / conditions / pending; link] |
+| Testing scope and exclusions | [Approved / Pending; link] |
+| Test Strategy and Test Plan | [Approved / Rejected / Pending; link] |
 | Project risks and open questions | [Disposition / link] |
 | Project QC name and date | [Name, date, approval record] |
 

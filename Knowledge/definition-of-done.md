@@ -61,10 +61,11 @@ The result must be `Approved` and retain approver, decision date/time and review
 Phase 02 is complete only when the exact deliverable version passes the Gate 02 AI review checklist or an escalated concern has been disposed of by the assigned User Story QC:
 
 - every approved User Story Acceptance Criterion has appropriate test coverage or a documented rationale for exclusion;
+- Test Cases were drafted from approved requirements using `design-test-cases` and reviewed against the Test Case Standards;
 - positive, negative, boundary and relevant edge cases are considered;
-- the Test Checklist and Test Scenarios are clear and testable;
+- Test Cases are clear, testable and conform to `test-case-standards.md`;
 - preconditions, steps and expected results are complete;
-- traceability links User Stories and Acceptance Criteria to scenarios and test cases;
+- traceability links User Stories and Acceptance Criteria directly to Test Cases;
 - requirement gaps and assumptions identify an owner or disposition;
 - every question affecting the approved scope is `Resolved` or has a human team member's reasoned `Remove` disposition;
 - `New` and `Resolved partially` questions do not remain for affected work;
@@ -77,18 +78,18 @@ For a routine pass, record `Passed — AI Checklist`. For an escalation, record 
 
 Phase 03 is complete only when:
 
-- automation scripts implement the approved scenarios designated for automation and their expected results;
-- every approved scenario identified as suitable for automation is implemented, with its linked test case's `Is Implemented?` set to `Yes`;
-- each scenario not suitable for automation is represented by a linked test case with `Is Automated?` set to `No` and `Is Implemented?` set to `N/A`;
+- automation scripts implement approved Test Cases designated as suitable for automation and their expected results;
+- every approved Test Case identified as suitable for automation is implemented, with `Is Implemented?` set to `Yes`;
+- each Test Case not suitable for automation has `Is Automated?` set to `No` and `Is Implemented?` set to `N/A`;
 - automation-framework, coding, maintainability and security conventions are followed;
 - locators and assertions are reliable and meaningful;
 - test data, configuration and secrets are handled safely;
 - formatting, build and required smoke validation pass;
-- scenario-to-script mapping is complete;
+- Test Case-to-script mapping is complete;
 - `review-test-scripts` passed for the exact artifact version; or
 - an escalated concern is resolved through a disposition by the assigned User Story QC.
 
-A linked test case marked `Is Implemented? = In Progress` or `No` does not satisfy Phase 03 completion for an approved scenario designated for automation. Record the outstanding implementation as a gap and keep Phase 03 `Not Done`.
+A Test Case marked `Is Implemented? = In Progress` or `No` does not satisfy Phase 03 completion when that case is designated for automation. Record the outstanding implementation as a gap and keep Phase 03 `Not Done`.
 
 For a routine pass, record `Passed — AI Checklist`. For an escalation, record the QC disposition and artifact version before advancing.
 
@@ -106,7 +107,7 @@ Phase 04 is complete only when:
 - each Failed result is supported by relevant evidence, classified as a product, automation, data or environment issue, and linked to an approved defect or a documented investigation;
 - evidence supports each relevant result and is accessible through repository-relative paths or references;
 - failures distinguish product defects from automation, data and environment failures;
-- result traceability connects Test Scenario IDs to actual results and evidence;
+- result traceability connects Test Case IDs to actual results and evidence;
 - `review-test-execution-and-evidence` passed for the exact artifact version, or escalated concerns are resolved through dispositions by the assigned User Story QC;
 - every required defect draft has explicit approval from the QC assigned to the linked User Story before an Azure DevOps defect is created;
 - no affected Open Question remains `New` or `Resolved partially`; and
@@ -119,8 +120,8 @@ A User Story is Done only when all applicable work through its involved phases i
 - [ ] The approved User Story and Acceptance Criteria are in the test basis.
 - [ ] The active requirement or scope change, if any, is approved and recorded.
 - [ ] The User Story readiness record is current for the baseline used.
-- [ ] Phase 02 coverage, scenarios and traceability pass or have a recorded QC escalation disposition.
-- [ ] Every approved scenario suitable for automation is implemented, with the linked test case's `Is Implemented?` set to Yes; each non-automatable case has `Is Automated?` set to No and `Is Implemented?` set to N/A.
+- [ ] Phase 02 Test Case coverage and traceability pass or have a recorded QC escalation disposition.
+- [ ] Every approved Test Case suitable for automation is implemented, with `Is Implemented?` set to Yes; each non-automatable case has `Is Automated?` set to No and `Is Implemented?` set to N/A.
 - [ ] Phase 04 execution is complete or each Not Run or Blocked test has its reason, affected scope, impact assessment and disposition recorded.
 - [ ] Any accepted coverage gap or residual risk caused by a Blocked or Not Run test has authorized stakeholder approval before the User Story is marked Done.
 - [ ] Every execution has an actual result, status, tester, date/build and supporting evidence where applicable.
@@ -135,7 +136,7 @@ Automation suitability and implementation status are reusable test-case fields, 
 - `Is Automated?` means the test case is suitable for automation;
 - `Is Implemented?` is Yes, In Progress or No only for an automated case;
 - set `Is Implemented?` to N/A when `Is Automated?` is No;
-- a test case marked `Is Automated? = Yes` must have `Is Implemented? = Yes` for its approved scenario to satisfy Phase 03 completion;
+- a test case marked `Is Automated? = Yes` must have `Is Implemented? = Yes` to satisfy Phase 03 completion;
 - execution status is recorded separately in the execution record.
 
 ## 6. Defect and execution records
@@ -144,10 +145,10 @@ A defect or execution result is complete only when it contains the applicable in
 
 | Record | Required minimum |
 |---|---|
-| Execution result | Test ID, status, expected result, actual result, timestamp, tester and environment/build |
+| Execution result | Test Case ID or distinct draft reference, status, expected result, actual result, timestamp, tester and environment/build |
 | Evidence | Repository-relative path or accessible reference, correctly linked to the test and relevant step |
 | Passed result | Actual result matches the approved expected result |
-| Failed result | Actual result differs, sufficient evidence exists and the affected requirement or scenario is linked |
+| Failed result | Actual result differs, sufficient evidence exists and the affected requirement and Test Case are linked |
 | Blocked result | An identified blocker, impact assessment, disposition and required owner or next action are recorded; any accepted coverage gap or residual risk has authorized stakeholder approval before the affected work is Done |
 | Not Run result | Scope, reason, impact assessment and disposition are explicitly recorded; any accepted coverage gap or residual risk has authorized stakeholder approval before the affected work is Done |
 | Defect draft | Linked User Story, reproduction steps, impact, severity or priority proposal, evidence and responsible approver |
