@@ -127,8 +127,8 @@ This proposal establishes a controlled testing lifecycle in which GitHub Copilot
 
 - Business Requirement Document (BRD), Software Requirement Specification (SRS), technical design and architecture documents available in the current repository and Azure DevOps project wiki.
 - Project scope, constraints, dependencies and non-functional requirements.
-- The Test Strategy template provided by QC as a DOCX file.
-- The Test Plan template provided by QC as a DOCX file.
+- The [Test Strategy template](Planning-Guidelines/test-strategy-template.md), or the approved project-specific replacement.
+- The [Test Plan template](Planning-Guidelines/test-plan-template.md), or the approved project-specific replacement.
 
 #### AI Agent activities
 
@@ -136,8 +136,8 @@ This proposal establishes a controlled testing lifecycle in which GitHub Copilot
 2. Identify application modules, key functionality and testing considerations.
 3. Define testing scope (in scope / out of scope), test levels and test types.
 4. Identify risks, assumptions, dependencies and mitigation options.
-5. Prepare the Test Strategy by completing the provided DOCX template and following its sections and structure; flag any section that cannot be completed from available information.
-6. Prepare the Test Plan by completing the provided DOCX template and following its sections and structure; flag any section that cannot be completed from available information.
+5. Prepare the Test Strategy by completing the provided template and following its sections and structure; flag any section that cannot be completed from available information.
+6. Prepare the Test Plan by completing the provided template and following its sections and structure; flag any section that cannot be completed from available information.
 7. Record questions arising from each source document in an `Open Questions` document alongside that document in the repository, using the clarification-request fields and statuses defined above. For wiki sources without a corresponding repository folder, use the project's designated documentation folder. Do not modify the source document.
 8. Run completeness and consistency checks and list unresolved questions.
 
@@ -145,8 +145,8 @@ This proposal establishes a controlled testing lifecycle in which GitHub Copilot
 
 | **Deliverable** | **Contents** |
 | :- | :- |
-| Test Strategy | Completed QC-provided DOCX template covering the overall testing approach, levels, types, tools, standards and quality principles. |
-| Test Plan | Completed QC-provided DOCX template covering scope, resources, schedule, environments, responsibilities, entry/exit criteria and dependencies. |
+| Test Strategy | Completed Markdown template covering the overall testing approach, levels, types, tools, standards and quality principles. |
+| Test Plan | Completed Markdown template covering scope, resources, schedule, environments, responsibilities, entry/exit criteria and dependencies. |
 | Risk Assessment | Testing risks, impact, likelihood and proposed mitigations. |
 | Requirement / Module Analysis | Identified modules, functionality and relevant requirement sources. |
 | Open Questions registers | Questions identified in repository documents and Azure DevOps wiki pages, saved alongside the source documents or in the designated documentation folder, with status, context, impact, answer/responder details and QC disposition. |

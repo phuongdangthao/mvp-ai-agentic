@@ -101,6 +101,9 @@ AI-QC-Framework/
   -----------------------------------------------------------------------
   Folder                              Responsibility
   ----------------------------------- -----------------------------------
+  `Knowledge/Planning-Guidelines/`   Reusable Phase 01 Test Strategy and
+                                      Test Plan templates.
+
   `.github/agents/`                   Copilot agent definitions,
                                       including the QC Orchestrator.
 
